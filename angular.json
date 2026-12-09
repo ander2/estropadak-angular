@@ -82,20 +82,6 @@
           }
         }
       }
-    },
-    "estropadak-e2e": {
-      "root": "e2e",
-      "sourceRoot": "e2e",
-      "projectType": "application",
-      "architect": {
-        "e2e": {
-          "builder": "@angular-devkit/build-angular:protractor",
-          "options": {
-            "protractorConfig": "./protractor.conf.js",
-            "devServerTarget": "estropadak:serve"
-          }
-        }
-      }
     }
   },
   "schematics": {
