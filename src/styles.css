@@ -79,3 +79,20 @@ mat-list-item a:hover, .mat-mdc-list-item a:hover {
   color: var(--red);
   text-decoration: underline;
 }
+
+/* League switcher: buttons on wider screens, a dropdown on phones where
+   the five buttons don't fit. Element+class selectors so these outrank
+   Material's own display rules, which load after this file. */
+mat-form-field.e-league-select {
+  display: none;
+}
+@media (max-width: 599.98px) {
+  mat-button-toggle-group.e-league-toggles {
+    display: none;
+  }
+  mat-form-field.e-league-select {
+    display: inline-flex;
+    width: 100%;
+    margin-top: 10px;
+  }
+}
