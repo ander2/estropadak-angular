@@ -1,19 +1,17 @@
-<mat-button-toggle-group name="fontStyle" aria-label="Font Style" (change)="onChangeLeague($event)" class="box">
-  <mat-button-toggle value="ACT" [checked]="league.toUpperCase() === 'ACT'">ACT</mat-button-toggle>
-  <mat-button-toggle value="ARC1" [checked]="league.toUpperCase() === 'ARC1'">ARC1</mat-button-toggle>
-  <mat-button-toggle value="ARC2" [checked]="league.toUpperCase() === 'ARC2'">ARC2</mat-button-toggle>
-  <mat-button-toggle value="EUSKOTREN" [checked]="league.toUpperCase() === 'EUSKOTREN'">EUSKOTREN</mat-button-toggle>
-  <mat-button-toggle value="ETE" [checked]="league.toUpperCase() === 'ETE'">ETE</mat-button-toggle>
+<mat-button-toggle-group name="league" aria-label="Liga" (change)="onChangeLeague($event)" class="box">
+  @for (option of leagueOptions; track option.code) {
+    <mat-button-toggle [value]="option.code" [checked]="league.toUpperCase() === option.code">{{option.label}}</mat-button-toggle>
+  }
 </mat-button-toggle-group>
 <mat-list>
   @for (estropada of this.estropadak; track estropada) {
     <mat-list-item >
-      <h3 matLine>
+      <span matListItemTitle>
         <a [routerLink]="['/estropada', estropada.id]">
           {{estropada.izena}}
         </a>
-      </h3>
-      <p matLine>{{estropada.data | date:'yyyy-MM-dd HH:mm'}} {{estropada.lekua}}</p>
+      </span>
+      <span matListItemLine>{{estropada.data | date:'yyyy-MM-dd HH:mm'}} {{estropada.lekua}}</span>
     </mat-list-item>
   }
 </mat-list>

@@ -1,0 +1,43 @@
+.content form {
+  margin: 8px 0 24px;
+}
+
+.content form mat-form-field {
+  min-width: 160px;
+}
+
+.content form button {
+  height: 40px;
+  color: var(--red);
+  font-weight: 600;
+}
+
+mat-table, .mat-mdc-table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+mat-header-cell, mat-cell {
+  min-width: 42px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.mat-column-data {
+  min-width: 76px;
+}
+mat-cell.mat-column-data {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+mat-cell:not(.mat-column-data) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  justify-content: center;
+}

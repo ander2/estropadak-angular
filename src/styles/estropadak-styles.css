@@ -1,0 +1,83 @@
+/* =========================================================================
+   ESTROPADAK.EUS — Style system
+   Subject: Basque trainera (traditional rowing) regattas — calendars,
+   race listings and results tables.
+   Fonts are loaded from Google Fonts in src/index.html.
+   ========================================================================= */
+
+:root {
+  /* ---- Color tokens ------------------------------------------------- */
+  --ink:        #102A3B;   /* deep Cantabrian-sea navy — header, primary text  */
+  --ink-2:      #1E4258;   /* lighter navy — secondary dark surfaces           */
+  --ink-soft:   #4C6478;   /* muted navy — secondary text on light            */
+  --canvas:     #F6F1E4;   /* sail-canvas white — page background             */
+  --canvas-dim: #EAE2CC;   /* stripe / card background                        */
+  --paper:      #FFFFFE;   /* pure card surface                               */
+  --red:        #C1392B;   /* bandera red — trophy / win accent               */
+  --red-dim:    #F3DBD6;
+  --green:      #1C6E4A;   /* ikurriña green — category / secondary accent    */
+  --green-dim:  #DBE9E0;
+  --wood:       #A9784C;   /* oar wood — dividers, rope details               */
+  --line:       rgba(16, 42, 59, 0.14);
+  --line-strong:rgba(16, 42, 59, 0.28);
+  --shadow:     0 1px 2px rgba(16, 42, 59, 0.08);
+
+  /* ---- Type ----------------------------------------------------------- */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body:    'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+  --font-mono:    'IBM Plex Mono', 'SFMono-Regular', Menlo, monospace;
+
+  /* ---- Layout ----------------------------------------------------------- */
+  --radius: 6px;
+  --gap-sm: 8px;
+  --gap-md: 16px;
+  --gap-lg: 32px;
+}
+
+/* =========================================================================
+   Base
+   ========================================================================= */
+
+* { box-sizing: border-box; }
+
+body.estropadak {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.estropadak a { color: inherit; }
+
+.estropadak :focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .estropadak * { animation: none !important; transition: none !important; }
+}
+
+/* =========================================================================
+   Page head
+   ========================================================================= */
+
+.e-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1.05;
+  margin: 4px 0 18px;
+  color: var(--ink);
+}
+
+/* =========================================================================
+   Responsive
+   ========================================================================= */
+
+@media (max-width: 720px) {
+  .e-title { font-size: 30px; }
+}

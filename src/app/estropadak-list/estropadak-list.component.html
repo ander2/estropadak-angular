@@ -1,18 +1,18 @@
-<h1 class="mat-h1">
-  {{year}} {{league?.toUpperCase()}}@if (league !== 'txapelketak') {
-  liga
-  }. Estropada emaitzak
+<h1 class="mat-h1 e-page-title">
+  {{year}} {{leagueDisplayName(league)}}@if (league?.toLowerCase() !== 'txapelketak') {
+  liga}. Estropada emaitzak
 </h1>
 <mat-divider></mat-divider>
 @if (estropadak && estropadak.length > 0) {
-  <mat-nav-list>
+  <mat-nav-list class="e-race-list">
     @for (estropada of estropadak; track estropada) {
       <mat-list-item
+        class="e-race-item"
         (click)="onSelect(estropada)">
-        <h3 matListItemTitle>
+        <h3 matListItemTitle class="e-race-name">
           {{ estropada.izena}}
         </h3>
-        <p matListItemLine>
+        <p matListItemLine class="e-race-date">
           {{estropada.data | date:'yyyy-MM-dd HH:mm'}}
         </p>
       </mat-list-item>
@@ -25,4 +25,3 @@
     </div>
   </div>
 }
-

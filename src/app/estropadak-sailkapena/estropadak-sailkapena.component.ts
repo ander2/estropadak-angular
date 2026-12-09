@@ -7,6 +7,7 @@ import { SailkapenaStat } from 'app/shared/sailkapenak.model';
 import { MatButtonToggleChange } from '@angular/material/button-toggle';
 import { MatSelectChange } from '@angular/material/select';
 import { EstropadaService } from 'app/shared/estropada.service';
+import { LEAGUE_OPTIONS } from 'app/shared/utils';
 
 @Component({
     selector: 'app-estropadak-sailkapena',
@@ -26,6 +27,7 @@ export class EstropadakSailkapenaComponent implements OnChanges {
     return this._showTitle;
   }
   sailkapena: SailkapenaStat[] = [];
+  leagueOptions = LEAGUE_OPTIONS;
 
   displayedColumns: string[] = ['Posizioa', 'Taldea', 'Puntuak', 'Garaipenak'];
   kategoriak: {"code": string, "name": string}[] = [];

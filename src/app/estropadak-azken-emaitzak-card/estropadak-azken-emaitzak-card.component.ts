@@ -7,6 +7,7 @@ import {Observable, of} from 'rxjs';
 
 import { EstropadaService } from '../shared/estropada.service';
 import { Estropada, EstropadakList } from '../shared/estropadak.model';
+import { LEAGUE_OPTIONS, LeagueOption } from '../shared/utils';
 
 class EstropadaDataSource extends DataSource<any> {
     sailkapena;
@@ -37,7 +38,7 @@ export class EstropadakAzkenEmaitzakCardComponent implements OnInit, OnChanges {
   displayedColumns = ['Taldea', 'Denbora'];
   dataSource: any;
   dataSource2: any;
-  tabs = ['ACT', 'ARC1', 'ARC2', 'EUSKOTREN', 'ETE'];
+  tabs: LeagueOption[] = [{ code: 'KONTXA', label: 'KONTXA' }, ...LEAGUE_OPTIONS];
 
   constructor(
     private estropadakService: EstropadaService
@@ -52,7 +53,7 @@ export class EstropadakAzkenEmaitzakCardComponent implements OnInit, OnChanges {
   }
 
   onChangeLeague(event: MatTabChangeEvent) {
-    this.league = event.tab.textLabel;
+    this.league = this.tabs[event.index].code;
     this.showEmaitzak(this.league, this.year);
 
   }
@@ -72,10 +73,8 @@ export class EstropadakAzkenEmaitzakCardComponent implements OnInit, OnChanges {
             .filter((_, index) => index < 4);
           return estropada;
         });
-        if (this.estropadak.length) {
-          this.dataSource = new EstropadaDataSource(this.estropadak[0].sailkapena);
-          this.dataSource2 = new EstropadaDataSource(this.estropadak[1].sailkapena);
-        }
+        this.dataSource = this.estropadak[0] ? new EstropadaDataSource(this.estropadak[0].sailkapena) : undefined;
+        this.dataSource2 = this.estropadak[1] ? new EstropadaDataSource(this.estropadak[1].sailkapena) : undefined;
       })
   }
 }

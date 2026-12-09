@@ -12,6 +12,7 @@
 
 mat-sidenav {
     width: 300px;
+    background-color: #FFFFFF;
 }
 
 mat-sidenav .mat-list-item .mat-icon {
@@ -32,4 +33,9 @@ mat-sidenav h1 {
     background-color: #ffff;
     max-width: 900px;
     margin: 0 auto;
+}
+
+.e-app {
+  display: flex;
+  flex-direction: column;
 }

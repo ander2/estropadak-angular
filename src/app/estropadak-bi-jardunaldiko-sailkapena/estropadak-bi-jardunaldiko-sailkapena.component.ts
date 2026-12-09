@@ -16,7 +16,7 @@ export class EstropadakBiJardunaldikoSailkapenaComponent implements OnInit {
 
   displayedColumns = [
     'posizioa',
-    'talde_izena', 
+    'Taldea',
     'lehen_jardunaldiko_denbora',
     'bigarren_jardunaldiko_denbora',
     'denborak',

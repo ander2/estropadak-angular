@@ -5,3 +5,13 @@
 .bilatu {
     margin: 15px auto;
 }
+
+@media (max-width: 599.98px) {
+  mat-table {
+    display: block;
+    overflow-x: auto;
+  }
+  mat-header-row, mat-row {
+    min-width: 680px;
+  }
+}

@@ -1,16 +1,18 @@
 <mat-card>
-  <mat-card-title>
-    <h1 class="mat-h1">
-      Azken estropada emaitzak
-    </h1>
-  </mat-card-title>
+  <mat-card-header>
+    <mat-card-title>
+      <h1 class="mat-h1">
+        Azken estropada emaitzak
+      </h1>
+    </mat-card-title>
+  </mat-card-header>
   <mat-card-content>
     <mat-tab-group [selectedIndex]="0" (selectedTabChange)="onChangeLeague($event)">
-      @for (tab of tabs; track tab; let index = $index) {
-        <mat-tab [label]="tab">
-          <div fxLayout fxLayout.xs="column">
+      @for (tab of tabs; track tab.code; let index = $index) {
+        <mat-tab [label]="tab.label">
+          <div class="e-results-row">
             @for (estropada of estropadak; track estropada; let i = $index) {
-              <div fxFlex fxFlex.xs="50%" class="box">
+              <div class="box e-results-col">
                 <h3 class="mat-h2">
                   {{estropada.izena}}
                 </h3>
@@ -27,7 +29,7 @@
                     <mat-cell *matCellDef="let row"> {{row.denbora}} </mat-cell>
                   </ng-container>
                   <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-                  <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+                  <mat-row *matRowDef="let row; columns: displayedColumns;" [class.e-leader]="row.posizioa === 1"></mat-row>
                 </mat-table>
                 @if (estropadak.length !== 0) {
                   <p>

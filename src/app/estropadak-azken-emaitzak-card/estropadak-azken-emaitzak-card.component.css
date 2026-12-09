@@ -1,18 +1,81 @@
 h2 {text-align: left}
-
 .mat-column-Taldea {
   flex: 1 1 auto;
 }
-
 .mat-column-Denbora {
   flex: 1 0 auto;
   justify-content: flex-end;
 }
-
 .box {
   padding: 10px 10px 0 0;
 }
-
 .grey {
   opacity: 70%;
+}
+
+mat-row:first-of-type {
+  position: relative;
+  font-weight: 600;
+}
+
+mat-row:first-of-type::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--red);
+}
+
+mat-tab-group {
+  --mat-tab-active-indicator-color: var(--red);
+  --mat-tab-active-focus-indicator-color: var(--red);
+  --mat-tab-active-hover-indicator-color: var(--red);
+  --mat-tab-active-label-text-color: var(--ink);
+  --mat-tab-active-focus-label-text-color: var(--ink);
+  --mat-tab-active-hover-label-text-color: var(--ink);
+  --mat-tab-inactive-label-text-color: var(--ink-soft);
+  --mat-tab-active-ripple-color: var(--green);
+  --mat-tab-inactive-ripple-color: var(--green);
+}
+
+h1.mat-h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+h3.mat-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ink);
+  margin: 0 0 2px;
+}
+
+p.mat-body.grey {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink-soft);
+  opacity: 1;
+  margin: 0 0 8px;
+}
+
+.box a {
+  color: var(--red);
+  text-decoration: none;
+}
+.box a:hover {
+  text-decoration: underline;
+}
+
+.e-results-row {
+  display: flex;
+}
+.e-results-col {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+@media (max-width: 599.98px) {
+  .e-results-row { flex-direction: column; }
 }

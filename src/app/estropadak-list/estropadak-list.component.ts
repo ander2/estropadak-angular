@@ -2,6 +2,7 @@ import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EstropadaService } from '../shared/estropada.service';
 import { EstropadakNavegationService } from '../shared/estropadak-navegation.service';
+import { leagueDisplayName } from '../shared/utils';
 
 @Component({
     selector: 'app-estropadak-list',
@@ -14,6 +15,7 @@ export class EstropadakListComponent implements OnChanges {
   @Input() league;
   @Input() year;
   estropadak: any = [];
+  leagueDisplayName = leagueDisplayName;
   constructor(
     protected estropadaService: EstropadaService,
     private navigationService: EstropadakNavegationService,

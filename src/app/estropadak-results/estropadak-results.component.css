@@ -27,14 +27,25 @@ mat-header-cell {
   margin-left: 18px;
 }
 
-.mat-row, .mat-header-row {
-  border-bottom-width: 1px;
-}
-
-.mat-table {
-  width: 100%;
-}
-
 mat-table {
   overflow-x: scroll;
+}
+
+.e-results-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+@media (max-width: 599.98px) {
+  .e-results-wrap { flex-direction: column; align-items: stretch; }
+  .mat-column-puntuazioa { display: none; }
+  .mat-sort-header-container { margin-left: 0; }
+  .mat-mdc-header-cell, .mat-mdc-cell { padding: 0 6px; }
+  .mat-mdc-header-cell:first-of-type, .mat-mdc-cell:first-of-type { padding-left: 12px; }
+  /* Puntuak is hidden, so Posizioa is the visible last column */
+  .mat-column-posizioa { flex: 0 0 94px; padding-right: 12px; }
+  .mat-column-estropada_data { flex: 0 0 92px; }
+  .mat-column-denbora { flex: 0 0 76px; }
+  /* Long race names wrap instead of being cut mid-word */
+  .mat-column-estropada_izena { overflow-wrap: anywhere; }
 }

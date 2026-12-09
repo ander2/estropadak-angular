@@ -3,3 +3,40 @@
   margin: 0 auto;
   text-align: center;
 }
+
+.e-page-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--ink);
+  margin: 20px 0 4px;
+}
+
+.e-race-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 8px 0 0;
+}
+
+.e-race-item {
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.e-race-item:hover {
+  background: var(--green-dim);
+}
+
+.e-race-name {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.e-race-date {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-soft);
+}

@@ -1,3 +1,20 @@
 .box {
     margin: 10px 0;
 }
+
+mat-list-item a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+mat-list-item a:hover {
+  color: var(--red);
+  text-decoration: underline;
+}
+
+mat-list-item[matListItemLine],
+[matListItemLine] {
+  font-family: var(--font-mono);
+  color: var(--ink-soft);
+}

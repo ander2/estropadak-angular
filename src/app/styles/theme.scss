@@ -1,0 +1,16 @@
+@use '@angular/material' as mat;
+@use './theme-colors' as colors;
+
+$light-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: colors.$primary-palette,
+    tertiary: colors.$tertiary-palette,
+  )
+  // density: 0,
+));
+
+html {
+  // @include mat.core-theme($light-theme);
+  @include mat.all-component-themes($light-theme);
+}

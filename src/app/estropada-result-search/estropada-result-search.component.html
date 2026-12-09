@@ -1,5 +1,5 @@
 <div class="content">
-  <h1 class="mat-h1"> Emaitza bilatzailea </h1>
+  <h1 class="mat-h1 e-title"> Emaitza bilatzailea </h1>
 
   <p>Eraiki zure kontsulta, baldintza edota balditza-multzoak gehituz, eta sakatu `Bilatu` botoia</p>
   <query-builder [(ngModel)]='query' [config]='config' [allowRuleset]=true>
@@ -157,8 +157,8 @@
   </ng-container>
 
   <!-- <ng-container matColumnDef="puntuazioa">
-  <mat-header-cell *matHeaderCellDef mat-sort-header fxHide.xs>Puntuak</mat-header-cell>
-  <mat-cell *matCellDef="let row" fxHide.xs>{{row.puntuazioa}}</mat-cell>
+  <mat-header-cell *matHeaderCellDef mat-sort-header>Puntuak</mat-header-cell>
+  <mat-cell *matCellDef="let row">{{row.puntuazioa}}</mat-cell>
 </ng-container> -->
 
 <ng-container matColumnDef="denbora">

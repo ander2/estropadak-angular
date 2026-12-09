@@ -1,6 +1,5 @@
 import { provideRouter, RouterModule } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FlexLayoutModule } from '@angular/flex-layout';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
@@ -23,7 +22,6 @@ describe('EstropadaDetailComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [
-        FlexLayoutModule,
         MatButtonModule,
         MatCardModule,
         MatIconModule,
