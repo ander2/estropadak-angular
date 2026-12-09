@@ -1,6 +1,7 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatButtonToggleChange } from '@angular/material/button-toggle';
+import { MatSelectChange } from '@angular/material/select';
 
 import moment from 'moment';
 
@@ -51,7 +52,7 @@ export class EstropadakHurrengoakCardComponent implements OnChanges {
     }
   }
 
-   onChangeLeague(event: MatButtonToggleChange) {
+  onChangeLeague(event: MatButtonToggleChange | MatSelectChange) {
     this.league = event.value;
     this.updateEstropadak(this.league, this.year);
   }

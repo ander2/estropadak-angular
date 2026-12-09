@@ -40,7 +40,7 @@ export class EstropadakSailkapenaComponent implements OnChanges {
     private estropadaService: EstropadaService,
   ) { }
 
-  onChangeLeague(event: MatButtonToggleChange ) {
+  onChangeLeague(event: MatButtonToggleChange | MatSelectChange) {
     this.league = event.value;
     this.getSailkapena(this.league, this.year);
   }

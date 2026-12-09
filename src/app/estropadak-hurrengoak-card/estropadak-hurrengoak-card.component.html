@@ -1,8 +1,16 @@
-<mat-button-toggle-group name="league" aria-label="Liga" (change)="onChangeLeague($event)" class="box">
+<mat-button-toggle-group name="league" aria-label="Liga" (change)="onChangeLeague($event)" class="box e-league-toggles">
   @for (option of leagueOptions; track option.code) {
     <mat-button-toggle [value]="option.code" [checked]="league.toUpperCase() === option.code">{{option.label}}</mat-button-toggle>
   }
 </mat-button-toggle-group>
+<mat-form-field appearance="outline" class="e-league-select">
+  <mat-label>Liga</mat-label>
+  <mat-select [value]="league?.toUpperCase()" (selectionChange)="onChangeLeague($event)">
+    @for (option of leagueOptions; track option.code) {
+      <mat-option [value]="option.code">{{option.label}}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>
 <mat-list>
   @for (estropada of this.estropadak; track estropada) {
     <mat-list-item >
