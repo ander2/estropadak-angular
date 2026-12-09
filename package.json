@@ -34,7 +34,7 @@
   "devDependencies": {
     "@angular-builders/jest": "21.0.3",
     "@angular-devkit/build-angular": "^21.2.32",
-    "@angular/cli": "21.2.32",
+    "@angular/cli": "22.3.1",
     "@angular/compiler-cli": "21.2.27",
     "@angular/language-service": "21.2.27",
     "@types/jest": "^29.5.14",
