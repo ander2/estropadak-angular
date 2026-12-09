@@ -1,15 +1,27 @@
 .mat-column-Posizioa {
   flex: 0 1 20px;
+  justify-content: center;
 }
-
 .mat-column-Puntuak {
   justify-content: flex-end;
 }
-
 .mat-column-Garaipenak {
   justify-content: flex-end;
 }
-
 .box {
   margin: 10px 0
+}
+
+.mat-column-Posizioa,
+.mat-column-Puntuak,
+.mat-column-Garaipenak {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+/* On phones, a smaller right padding on the last column (header and cells alike)
+   leaves room for "GARAIPENAK" without pushing it against the edge. */
+@media (max-width: 599.98px) {
+  .mat-column-Garaipenak {
+    padding-right: 12px;
+  }
 }

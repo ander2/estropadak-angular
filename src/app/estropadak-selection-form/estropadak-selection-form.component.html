@@ -1,5 +1,5 @@
 <form [formGroup]="form" novalidate>
-  <mat-form-field>
+  <mat-form-field appearance="outline">
     <mat-select formControlName="league" placeholder="Liga" (selectionChange)="updateYearsAndRefresh()">
       @for (league of leagues; track league) {
         <mat-option [value]="league">
@@ -10,7 +10,7 @@
     <mat-label>Liga</mat-label>
   </mat-form-field>
   @if (isMultiCategory) {
-    <mat-form-field>
+    <mat-form-field appearance="outline">
       <mat-select formControlName="category" placeholder="Kategoria" (selectionChange)="updateYearsAndRefresh()">
         @for (kat of kategoriak; track kat) {
           <mat-option [value]="kat.code">
@@ -22,7 +22,7 @@
     </mat-form-field>
   }
   @if (showYears) {
-    <mat-form-field>
+    <mat-form-field appearance="outline">
       <mat-select formControlName="year" placeholder="Urtea" (selectionChange)="yearChange()">
         <mat-option [value]="">Guztiak</mat-option>
         @for (year of years; track year) {
@@ -35,7 +35,7 @@
     </mat-form-field>
   }
   @if (showTeams) {
-    <mat-form-field>
+    <mat-form-field appearance="outline">
       <mat-select formControlName="team" placeholder="Taldea" (selectionChange)="teamChange()">
         <mat-option [value]="">Guztiak</mat-option>
         @for (team of teams; track team) {

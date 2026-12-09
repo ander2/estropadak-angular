@@ -3,7 +3,7 @@ export function sanitizeYear(year: string) {
         return undefined;
     }
     const _year = parseInt(year, 10);
-    if (_year > 2008 && _year < 2023) {
+    if (_year > 2008 && _year < 2030) {
         return String(year);
     } else {
         return undefined;
@@ -36,3 +36,25 @@ export function sanitizeChart(chart: string) {
         return undefined;
     }
 }
+
+/** Public names for leagues whose name differs from their API code. */
+const LEAGUE_DISPLAY_NAMES: Record<string, string> = {
+    ACT: 'EUSKOLABEL',
+    ARC1: 'KAE-1',
+    ARC2: 'KAE-2',
+};
+
+export interface LeagueOption {
+    code: string;   // league code used by the API and in URLs, e.g. 'ARC1'
+    label: string;  // name shown to users, e.g. 'KAE-1'
+}
+
+/** Returns the public name of a league code, e.g. 'arc1' -> 'KAE-1'. Other codes are returned uppercased. */
+export function leagueDisplayName(league?: string): string {
+    const code = (league ?? '').toUpperCase();
+    return LEAGUE_DISPLAY_NAMES[code] ?? code;
+}
+
+/** Leagues offered in the league switchers, in display order. */
+export const LEAGUE_OPTIONS: LeagueOption[] = ['ACT', 'ARC1', 'ARC2', 'EUSKOTREN', 'ETE']
+    .map((code) => ({ code, label: leagueDisplayName(code) }));

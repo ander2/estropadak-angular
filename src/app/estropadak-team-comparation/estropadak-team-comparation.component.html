@@ -75,8 +75,8 @@
           </ng-container>
           @for (taldea of aukeratutakoTaldeak; track taldea) {
             <ng-container [matColumnDef]="taldea">
-              <mat-header-cell *matHeaderCellDef fxHide.xs>{{taldea}}</mat-header-cell>
-              <mat-cell *matCellDef="let row" fxHide.xs>{{row.stats[taldea]?row.stats[taldea][form.get('metric').value]: '-'}}</mat-cell>
+              <mat-header-cell *matHeaderCellDef>{{taldea}}</mat-header-cell>
+              <mat-cell *matCellDef="let row">{{row.stats[taldea]?row.stats[taldea][form.get('metric').value]: '-'}}</mat-cell>
             </ng-container>
           }
           <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>

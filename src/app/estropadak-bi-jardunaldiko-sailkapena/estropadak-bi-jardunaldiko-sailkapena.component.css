@@ -1,12 +1,32 @@
-.mat-column-posizioa {
-    padding-left: 0;
-}
-  
-.mat-column-denbora_batura  {
-    justify-content: center;
-    padding-right: 0;
-}
-
 mat-header-cell, mat-cell {
     justify-content: center;
+}
+
+.mat-column-Taldea {
+  flex: 2;
+  justify-content: flex-start;
+}
+
+.mat-column-denbora_batura,
+.mat-column-denborak,
+.mat-column-lehen_jardunaldiko_denbora,
+.mat-column-bigarren_jardunaldiko_denbora {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 599.98px) {
+  .mat-column-posizioa { flex: 1; justify-content: center; }
+  .mat-column-Taldea { flex: 3; }
+  .mat-column-denbora_batura { flex: 2; }
+  .mat-column-lehen_jardunaldiko_denbora,
+  .mat-column-bigarren_jardunaldiko_denbora {
+    display: none;
+  }
+}
+
+@media (min-width: 599.98px) {
+  [class*="mat-column-denborak"] {
+    display: none;
+  }
 }

@@ -1,3 +1,15 @@
 .content {
     padding: 16px;
 }
+
+h1.mat-h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+h2.mat-subheading-2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+}

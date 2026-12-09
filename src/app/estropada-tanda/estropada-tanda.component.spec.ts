@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed, tick, waitForAsync } from '@angular/core/testing';
-import { FlexLayoutModule } from '@angular/flex-layout';
 import { By } from '@angular/platform-browser';
 import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
@@ -17,8 +16,7 @@ describe('EstropadaTandaComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         MatCardModule,
-        MatTableModule,
-        FlexLayoutModule
+        MatTableModule
       ],
       declarations: [ EstropadaTandaComponent ],
       providers: [

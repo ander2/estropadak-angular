@@ -7,6 +7,6 @@ clean: dist/*
 	rm -rf dist/*
 
 deploy: dist/*
-	scp -r ./dist/* ander2@estropadak.eus:$(REMOTE_PATH)
+	scp -r ./dist/browser/* ander2@estropadak.eus:$(REMOTE_PATH)
 
 all: clean build deploy

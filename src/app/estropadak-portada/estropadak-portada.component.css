@@ -1,13 +1,29 @@
-.lerroa{
+.lerroa {
     height: 250px;
-    background-color: #1b6f87;
+    background-color: var(--ink);
 }
-
 .box {
   padding: 10px;
 }
-
 .box-white{
-    background-color: #ffffff;
+    background-color: var(--paper);
 }
 
+h1.mat-h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.e-split {
+  display: flex;
+}
+.e-half {
+  flex: 1 1 50%;
+  max-width: 50%;
+  min-width: 0;
+}
+@media (max-width: 599.98px) {
+  .e-split { flex-direction: column; }
+  .e-half { max-width: 100%; }
+}

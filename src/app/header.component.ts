@@ -5,8 +5,7 @@ import { Router } from '@angular/router';
 @Component({
     selector: 'app-header',
     templateUrl: './header.component.html',
-    styleUrls: [] // ['./app.component.css']
-    ,
+    styleUrls: ['./header.component.css'],
     standalone: false
 })
 export class HeaderComponent implements OnInit {

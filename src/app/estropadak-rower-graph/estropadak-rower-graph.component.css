@@ -1,0 +1,16 @@
+.e-graph-layout {
+  display: flex;
+}
+.e-graph {
+  flex: 1 1 70%;
+  max-width: 70%;
+}
+.e-graph-side {
+  flex: 1 1 30%;
+  max-width: 30%;
+}
+@media (max-width: 599.98px) {
+  .e-graph-layout { flex-direction: column; }
+  .e-graph { flex: 1 1 500px; max-width: 100%; }
+  .e-graph-side { flex: 0 1 auto; max-width: 100%; }
+}

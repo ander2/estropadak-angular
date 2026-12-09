@@ -1,7 +1,31 @@
 .mat-column-Postua {
-  padding-left: 0;
+  justify-content: center;
 }
 
 mat-header-cell, mat-cell {
   justify-content: center;
+}
+
+.mat-column-Taldea {
+  flex: 2;
+  justify-content: flex-start;
+}
+
+.mat-column-Denbora,
+.e-ziaboga {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 599.98px) {
+  /* Fixed width so "POSTUA" fits, with a small edge margin */
+  .mat-column-Postua { flex: 0 0 64px; padding-left: 12px; padding-right: 4px; }
+  .mat-column-Taldea { flex: 3; }
+  /* Puntuak is hidden here, so Denbora is the visible last column */
+  .mat-column-Denbora { flex: 2; padding-right: 12px; }
+  .mat-column-Kalea,
+  .mat-column-Puntuak,
+  .e-ziaboga {
+    display: none;
+  }
 }

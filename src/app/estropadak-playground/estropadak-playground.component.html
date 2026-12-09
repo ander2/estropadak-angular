@@ -1,5 +1,5 @@
 <div class="content">
-  <h1 class="mat-h1">Datu taulak</h1>
+  <h1 class="mat-h1 e-title">Datu taulak</h1>
   <p>Aukeratu liga eta urte bat, talde desberdinen datuak ikusteko:</p>
   @if (loaded$ | async) {
     <app-estropadak-selection-form
@@ -11,7 +11,7 @@
   }
   <form [formGroup]="form" novalidate>
     <p>Aukeratu filtroak:</p>
-    <mat-form-field>
+    <mat-form-field appearance="outline">
       <mat-select formControlName="teams" placeholder="Aukeratu taldeak" multiple (selectionChange)="changeTeams()">
         @for (team of teams; track team) {
           <mat-option [value]="team.short">
@@ -21,7 +21,7 @@
       </mat-select>
       <mat-label>Taldea</mat-label>
     </mat-form-field>
-    <mat-form-field>
+    <mat-form-field appearance="outline">
       <mat-select formControlName="property" placeholder="Aukeratu bistaratzeko datua" (selectionChange)="changeDisplayProp()">
         @for (prop of properties; track prop) {
           <mat-option [value]="prop">
@@ -32,7 +32,7 @@
       <mat-label>Datua</mat-label>
     </mat-form-field>
     @if (displayProp !=='denbora') {
-      <mat-form-field>
+      <mat-form-field appearance="outline">
         <mat-select formControlName="minVal" placeholder="Min" (selectionChange)="changeFilter()">
           @for (prop of values; track prop) {
             <mat-option [value]="prop">
@@ -41,7 +41,7 @@
           }
         </mat-select>
       </mat-form-field>
-      <mat-form-field>
+      <mat-form-field appearance="outline">
         <mat-select formControlName="maxVal" placeholder="Max" (selectionChange)="changeFilter()">
           @for (prop of values; track prop) {
             <mat-option [value]="prop">
@@ -52,10 +52,10 @@
       </mat-form-field>
     }
     @if (displayProp ==='denbora') {
-      <mat-form-field>
+      <mat-form-field appearance="outline">
         <input matInput formControlName="minTime" placeholder="Denbora min">
       </mat-form-field>
-      <mat-form-field>
+      <mat-form-field appearance="outline">
         <input matInput formControlName="maxTime" placeholder="Denbora max">
       </mat-form-field>
       <button mat-button (click)="changeFilter()">Bilatu</button>

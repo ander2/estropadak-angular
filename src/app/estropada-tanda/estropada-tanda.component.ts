@@ -35,7 +35,7 @@ export class EstropadaTandaComponent implements OnInit {
         this.displayedColumns.splice(3 + i, 0, i + '.z');
       }
     });
-    const orderedTanda = this.tanda.sort((a, b) => a.tanda_postua > b.tanda_postua);
+    const orderedTanda = this.tanda.sort((a, b) => a.tanda_postua - b.tanda_postua);
     this.dataSource = orderedTanda;
   }
 

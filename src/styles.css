@@ -1,25 +1,81 @@
 /* You can add global styles to this file, and also import other style files */
-@import "@angular/material/prebuilt-themes/deeppurple-amber.css";
-.primary-color {
-    color: #3F51B5!important;
-  }
-.accent-color {
-    color: #FF4081!important;
-  }
-.background-primary-color {
-    background-color: #3F51B5!important;
-  }
-.background-accent-color {
-    background-color: #FF4081!important;
-  }
-.white-text {
-    color: #FFF!important;
-}
-
 h1 {
   margin: 16px 0 16px !important;
 }
 
 .content {
   padding: 15px;
+}
+
+mat-button-toggle-group {
+  --mat-button-toggle-shape: 999px;
+  --mat-button-toggle-height: 32px;
+  --mat-button-toggle-background-color: var(--paper);
+  --mat-button-toggle-text-color: var(--ink-soft);
+  --mat-button-toggle-divider-color: var(--line);
+  --mat-button-toggle-selected-state-background-color: var(--ink);
+  --mat-button-toggle-selected-state-text-color: var(--canvas);
+  --mat-button-toggle-state-layer-color: var(--green-dim);
+  /* On narrow screens the league buttons don't fit: let the row scroll sideways */
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+mat-button-toggle-group mat-button-toggle {
+  flex-shrink: 0;
+}
+
+mat-button-toggle-group mat-button-toggle {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Dark header on every table. Scoped under .mat-mdc-table so it outranks
+   Material's own .mat-mdc-header-row rule, which loads after this file. */
+.mat-mdc-table .mat-mdc-header-row {
+  background: var(--ink);
+  color: rgba(246, 241, 228, 0.85);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.mat-mdc-table .mat-mdc-header-cell {
+  letter-spacing: 0.05em;
+}
+
+mat-row:nth-child(even), .mat-mdc-row:nth-child(even) { background: var(--canvas-dim); }
+mat-row:hover, .mat-mdc-row:hover { background: var(--green-dim); }
+
+mat-row.e-leader, .mat-mdc-row.e-leader {
+  position: relative;
+  font-weight: 600;
+  border-left: 4px solid var(--red);
+}
+mat-row.e-leader .mat-column-Posizioa,
+mat-row.e-leader .mat-column-Postua,
+.mat-mdc-row.e-leader .mat-column-Posizioa,
+.mat-mdc-row.e-leader .mat-column-Postua {
+  color: var(--red);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+mat-card, .mat-mdc-card { border: 1px solid var(--line); box-shadow: none; }
+body mat-card-title, body .mat-mdc-card-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+mat-list-item a, .mat-mdc-list-item a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+mat-list-item a:hover, .mat-mdc-list-item a:hover {
+  color: var(--red);
+  text-decoration: underline;
 }

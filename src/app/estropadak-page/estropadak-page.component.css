@@ -1,1 +1,19 @@
 .content { padding: 0 10px }
+
+.e-split {
+  display: flex;
+}
+.e-main-col {
+  flex: 1 1 60%;
+  max-width: 60%;
+  min-width: 0;
+}
+.e-side-col {
+  flex: 1 1 39%;
+  max-width: 39%;
+  min-width: 0;
+}
+@media (max-width: 599.98px) {
+  .e-split { flex-direction: column; }
+  .e-main-col, .e-side-col { max-width: 100%; }
+}

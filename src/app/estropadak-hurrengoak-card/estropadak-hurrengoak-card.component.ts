@@ -7,6 +7,7 @@ import moment from 'moment';
 import { Estropada, EstropadakList } from '../shared/estropadak.model';
 import { EstropadaService } from '../shared/estropada.service';
 import { EstropadakNavegationService } from '../shared/estropadak-navegation.service';
+import { LEAGUE_OPTIONS } from '../shared/utils';
 
 @Component({
     selector: 'app-estropadak-hurrengoak-card',
@@ -19,6 +20,7 @@ export class EstropadakHurrengoakCardComponent implements OnChanges {
   @Input() league;
   @Input() year;
   estropadak: any = [];
+  leagueOptions = LEAGUE_OPTIONS;
 
   constructor(
     private estropadaService: EstropadaService,

@@ -1,13 +1,13 @@
 <app-estropadak-years [league]="league"></app-estropadak-years>
 
 @if (league !== 'TXAPELKETAK') {
-  <div fxLayout fxLayout.xs="column">
-    <div fxFlex="60%" fxFlex.xs>
+  <div class="e-split">
+    <div class="e-main-col">
       <div class="content">
         <app-estropadak-list [year]="year" [league]="league"></app-estropadak-list>
       </div>
     </div>
-    <div fxFlex="39%" fxFlex.xs>
+    <div class="e-side-col">
       <div class="content">
         <app-estropadak-sailkapena [year]="year" [league]="league"></app-estropadak-sailkapena>
       </div>
@@ -18,4 +18,3 @@
     <app-estropadak-list [year]="year" [league]="league"></app-estropadak-list>
   </div>
 }
-

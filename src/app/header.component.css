@@ -1,0 +1,18 @@
+.e-topbar {
+  background: var(--ink);
+  color: var(--canvas);
+  padding: 0 20px;
+  gap: 12px;
+}
+
+.e-topbar button[mat-icon-button] {
+  color: var(--canvas);
+}
+
+.e-wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}

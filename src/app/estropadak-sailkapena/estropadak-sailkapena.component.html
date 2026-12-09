@@ -1,16 +1,14 @@
 @if (showTitle === true) {
-  <h1 class="mat-h1">
-    Liga sailkapena
-  </h1>
+  <h2 class="e-title">
+      Liga sailkapena
+  </h2>
 }
 <mat-divider></mat-divider>
 @if (showTitle !== true) {
-  <mat-button-toggle-group name="fontStyle" aria-label="Font Style" (change)="onChangeLeague($event)" class="box">
-    <mat-button-toggle value="ACT" [checked]="league.toUpperCase() === 'ACT'">ACT</mat-button-toggle>
-    <mat-button-toggle value="ARC1" [checked]="league.toUpperCase() === 'ARC1'">ARC1</mat-button-toggle>
-    <mat-button-toggle value="ARC2" [checked]="league.toUpperCase() === 'ARC2'">ARC2</mat-button-toggle>
-    <mat-button-toggle value="EUSKOTREN" [checked]="league.toUpperCase() === 'EUSKOTREN'">EUSKOTREN</mat-button-toggle>
-    <mat-button-toggle value="ETE" [checked]="league.toUpperCase() === 'ETE'">ETE</mat-button-toggle>
+  <mat-button-toggle-group name="league" aria-label="Liga" (change)="onChangeLeague($event)" class="box">
+    @for (option of leagueOptions; track option.code) {
+      <mat-button-toggle [value]="option.code" [checked]="league.toUpperCase() === option.code">{{option.label}}</mat-button-toggle>
+    }
   </mat-button-toggle-group>
 }
 @if (multikategoria) {
@@ -49,7 +47,7 @@
       <mat-cell *matCellDef="let row">{{row.value.wins}}</mat-cell>
     </ng-container>
     <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;" [class.e-leader]="row.value.position === 1"></mat-row>
   </mat-table>
 } @else {
   <h3 style='text-align:center'>Sailkapena ez dago eskuragarri</h3>

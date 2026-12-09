@@ -10,12 +10,12 @@
     <li>Click egin talde edo arraunlari bat ez den puntu batean, hasierako egoerara bueltatzeko</li>
   </ul>
 </div>
-<div fxLayout fxLayout.xs="column">
-  <div fxFlex="70" fxFlex.xs="1 1 500px">
+<div class="e-graph-layout">
+  <div class="e-graph">
     <h3>{{error}}</h3>
       <ng2-cytoscape [elements]="graphData" [layout]="layout" [zoom]="zoom" [selected]="selectedNode" (select)="nodeChange($event)"></ng2-cytoscape>
   </div>
-  <div fxFlex="30" fxFlex.xs="0 1 auto">
+  <div class="e-graph-side">
     <app-estropadak-selection-form [year]="this.year" [league]="this.league" [showTeams]="false" [historial]="true" (selectionChanged)="yearLeagueChange($event)"></app-estropadak-selection-form>
     <h2 class="mat-h2">{{node_name}} - {{year}} - {{league}}</h2>
     <ng-container *ngIf="selectedRower">

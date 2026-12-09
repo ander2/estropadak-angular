@@ -14,7 +14,7 @@
     <mat-progress-bar mode="indeterminate"></mat-progress-bar>
   }
 
-  <div fxLayout fxLayout.xs="column" fxLayoutAlign="center start">
+  <div class="e-results-wrap">
     <mat-table #table [dataSource]="dataSource" matSort>
       <ng-container matColumnDef="estropada_data">
         <mat-header-cell *matHeaderCellDef mat-sort-header>Data</mat-header-cell>
@@ -36,8 +36,8 @@
       </ng-container>
 
       <ng-container matColumnDef="puntuazioa">
-        <mat-header-cell *matHeaderCellDef mat-sort-header fxHide.xs>Puntuak</mat-header-cell>
-        <mat-cell *matCellDef="let row" fxHide.xs>{{row.puntuazioa}}</mat-cell>
+        <mat-header-cell *matHeaderCellDef mat-sort-header>Puntuak</mat-header-cell>
+        <mat-cell *matCellDef="let row">{{row.puntuazioa}}</mat-cell>
       </ng-container>
 
       <ng-container matColumnDef="denbora">

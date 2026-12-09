@@ -60,6 +60,13 @@ export class EstropadakStatsPageComponent implements OnInit, OnChanges {
   ) { }
 
   ngOnInit() {
+    if (this.league === 'gbl' || this.league === 'btl'|| this.league === 'gtl') {
+      this.multikategoria = true;
+      this.estropadaService.getCategories(this.league)
+        .subscribe(res => this.kategoriak = res);
+    }
+    this.initGraphSettings();
+    this.createChart();
     this.form = this.fb.group({
       league: [this.league],
       year: [this.year],
@@ -67,36 +74,30 @@ export class EstropadakStatsPageComponent implements OnInit, OnChanges {
       team: [this.team],
       category: [this.category]
     });
-    if (this.league === 'gbl' || this.league === 'btl'|| this.league === 'gtl') {
-      this.multikategoria = true;
-      this.estropadaService.getCategories(this.league)
-        .subscribe(res => this.kategoriak = res);
-    }
-    this.initGraphSettings();
     this.route.queryParams.subscribe((params) => {
       this.loadYears().subscribe(() => {
         if (Object.keys(params).length > 0) {
           this.year = parseInt(sanitizeYear(params.year), 10) || 2021;
-          this.league = sanitizeLeague(params.league) || 'act';
+          this.league = sanitizeLeague(params.league) || 'ACT';
           this.chart = sanitizeChart(params.chart) || 'general_rank';
           this.years = this.allYears[this.league];
-          this.form.patchValue({
-            league: this.league,
-            year: this.year,
-            chart: this.chart,
-          });
           this.taldeakService.getList(this.league, this.year)
           .subscribe(teams => {
             this.teams = teams.map(t => t.name);
           });
-          this.updateChart();
         } else {
           this.years = this.allYears[this.league];
+          this.year = this.years[this.years.length-1]
         }
+        this.form.patchValue({
+          league: this.league,
+          year: this.year,
+          chart: this.chart,
+        });
+        this.updateChart();
       });
     });
-    this.createChart();
-    this.updateChart();
+    // this.updateChart();
   }
 
   loadYears() {
@@ -106,7 +107,11 @@ export class EstropadakStatsPageComponent implements OnInit, OnChanges {
         memo[year.name] = year.years;
         return memo;
       }, {});
-      this.leagues = years.map(year => year.name).sort();
+      this.leagues = years
+      .filter(v => v.name !== 'BBL' && v.name !== 'GBL')
+      .filter(v => v.name !== 'BTL' && v.name !== 'GTL')
+      .filter(v => v.name !== 'TXAPELKETAK')
+      .map(year => year.name).sort();
     }));
   }
 
@@ -230,13 +235,8 @@ export class EstropadakStatsPageComponent implements OnInit, OnChanges {
     if (chartType === 'points_per_race' || chartType === 'cumulative') {
       this.estropadaService.getList(league, year)
       .subscribe((estropadak) => {
-        this.estropadak = estropadak.docs.filter((estropada) => {
-          if ('puntuagarria' in estropada) {
-            return estropada.puntuagarria;
-          } else {
-            return true;
-          }
-        })
+        this.estropadak = estropadak.docs
+        .filter((estropada) => estropada.puntuagarria ?? true)
         .map((estropada) => estropada.izena)
         .filter((estropada) => estropada.indexOf('Play') === -1)
 
