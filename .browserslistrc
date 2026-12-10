@@ -1,0 +1,5 @@
+# Angular 21 defaults to Safari/iOS 16.4+. Keep iOS 15 so the iPad Air 2
+# (max iOS 15.8) can still load the site.
+baseline widely available on 2025-10-20
+ios_saf >= 15
+safari >= 15
