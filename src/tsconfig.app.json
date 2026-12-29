@@ -2,7 +2,7 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "outDir": "../out-tsc/app",
-    "baseUrl": "",
+    "strict": false,
     "types": []
   },
   "files": [
@@ -11,5 +11,14 @@
   ],
   "include": [
     "src/**/*.d.ts"
-  ]
+  ],
+  "angularCompilerOptions": {
+    // "extendedDiagnostics": {
+    //   "checks": {
+    //     "nullishCoalescingNotNullable": "suppress",
+    //     "optionalChainNotNullable": "suppress"
+    //   }
+    // },
+    "strictTemplates": false
+  }
 }

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatButtonToggleChange } from '@angular/material/button-toggle';
 import { MatSelectChange } from '@angular/material/select';
@@ -14,6 +14,7 @@ import { LEAGUE_OPTIONS } from '../shared/utils';
     selector: 'app-estropadak-hurrengoak-card',
     templateUrl: './estropadak-hurrengoak-card.component.html',
     styleUrls: ['./estropadak-hurrengoak-card.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EstropadakHurrengoakCardComponent implements OnChanges {

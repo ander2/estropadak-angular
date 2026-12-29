@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MatCardModule } from '@angular/material/card';
 import { MatSortModule } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
@@ -13,6 +14,7 @@ describe('EstropadakBiJardunaldikoSailkapenaComponent', () => {
     await TestBed.configureTestingModule({
       imports:[
         NoopAnimationsModule,
+        MatCardModule,
         MatTableModule,
         MatSortModule
       ],

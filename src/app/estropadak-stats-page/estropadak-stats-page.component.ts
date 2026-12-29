@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation, ViewChild, Input, OnChanges, SimpleChanges, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation, ViewChild, Input, OnChanges, SimpleChanges, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, UntypedFormBuilder } from '@angular/forms';
 
 import { EstropadaService, UrteakService } from 'app/shared/estropada.service';
@@ -17,6 +17,7 @@ import { map } from 'rxjs/operators';
     styleUrls: ['./estropadak-stats-page.component.css',
     ],
     encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EstropadakStatsPageComponent implements OnInit, OnChanges {

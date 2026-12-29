@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { EstropadakNavegationService } from '../shared/estropadak-navegation.service';
 import { EstropadaService } from '../shared/estropada.service';
 
@@ -6,6 +6,7 @@ import { EstropadaService } from '../shared/estropada.service';
     selector: 'app-estropada-navegation',
     templateUrl: './estropada-navegation.component.html',
     styleUrls: ['./estropada-navegation.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EstropadaNavegationComponent implements OnInit, OnChanges {

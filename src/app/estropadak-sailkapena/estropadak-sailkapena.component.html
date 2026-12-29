@@ -12,7 +12,7 @@
   </mat-button-toggle-group>
   <mat-form-field appearance="outline" class="e-league-select">
     <mat-label>Liga</mat-label>
-    <mat-select [value]="league?.toUpperCase()" (selectionChange)="onChangeLeague($event)">
+    <mat-select [value]="$safeNavigationMigration(league?.toUpperCase())" (selectionChange)="onChangeLeague($event)">
       @for (option of leagueOptions; track option.code) {
         <mat-option [value]="option.code">{{option.label}}</mat-option>
       }

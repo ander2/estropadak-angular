@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Sort } from '@angular/material/sort';
 import { MatTable } from '@angular/material/table';
 import { BiEgunekoSailkapena } from 'app/shared/estropadak.model';
@@ -7,6 +7,7 @@ import { BiEgunekoSailkapena } from 'app/shared/estropadak.model';
     selector: 'app-estropadak-bi-jardunaldiko-sailkapena',
     templateUrl: './estropadak-bi-jardunaldiko-sailkapena.component.html',
     styleUrls: ['./estropadak-bi-jardunaldiko-sailkapena.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EstropadakBiJardunaldikoSailkapenaComponent implements OnInit {

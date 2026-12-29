@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, NavigationEnd } from '@angular/router';
 import { MatTabChangeEvent } from '@angular/material/tabs';
 
@@ -6,6 +6,7 @@ import { MatTabChangeEvent } from '@angular/material/tabs';
     selector: 'app-estropadak-page',
     templateUrl: './estropadak-page.component.html',
     styleUrls: ['./estropadak-page.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EstropadakPageComponent implements OnInit {

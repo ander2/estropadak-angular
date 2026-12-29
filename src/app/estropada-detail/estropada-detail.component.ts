@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { DataSource } from '@angular/cdk/collections';
 import { EstropadaService } from '../shared/estropada.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
@@ -10,6 +10,7 @@ import { Estropada } from 'app/shared/estropadak.model';
     selector: 'app-estropada-detail',
     templateUrl: './estropada-detail.component.html',
     styleUrls: ['./estropada-detail.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

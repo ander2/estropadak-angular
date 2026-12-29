@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit, ViewChild } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 import { DataSource } from '@angular/cdk/table';
@@ -12,6 +12,7 @@ import { SeasonTeamSelection } from 'app/shared/stats.model';
     selector: 'app-estropadak-results',
     templateUrl: './estropadak-results.component.html',
     styleUrls: ['./estropadak-results.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EstropadakResultsComponent implements OnInit, AfterViewInit {

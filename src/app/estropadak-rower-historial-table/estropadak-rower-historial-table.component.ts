@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 
 import { BehaviorSubject, Observable } from 'rxjs';
 import { DataSource } from '@angular/cdk/table';
@@ -14,6 +14,7 @@ export class RowerHistorial {
     selector: 'app-estropadak-rower-historial-table',
     templateUrl: './estropadak-rower-historial-table.component.html',
     styleUrls: ['./estropadak-rower-historial-table.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EstropadakRowerHistorialTableComponent implements OnInit, OnChanges {

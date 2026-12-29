@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges, Input } from '@angular/core';
+import { Component, OnInit, OnChanges, Input, ChangeDetectionStrategy } from '@angular/core';
 import {DataSource} from '@angular/cdk/collections';
 import { MatTabChangeEvent } from '@angular/material/tabs';
 
@@ -28,6 +28,7 @@ class EstropadaDataSource extends DataSource<any> {
     selector: 'app-estropadak-azken-emaitzak-card',
     templateUrl: './estropadak-azken-emaitzak-card.component.html',
     styleUrls: ['./estropadak-azken-emaitzak-card.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EstropadakAzkenEmaitzakCardComponent implements OnInit, OnChanges {
