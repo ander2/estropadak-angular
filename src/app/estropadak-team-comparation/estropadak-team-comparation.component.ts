@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ViewEncapsulation, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, Input, ViewEncapsulation, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { DataSource } from '@angular/cdk/table';
 
 import { BehaviorSubject, Observable } from 'rxjs';
@@ -20,6 +20,7 @@ import { StatsService } from 'app/shared/stats.service';
         './estropadak-team-comparation.component.css',
     ],
     encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EstropadakTeamComparationComponent implements OnInit {

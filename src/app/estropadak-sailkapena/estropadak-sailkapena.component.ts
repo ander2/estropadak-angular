@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import {DataSource} from '@angular/cdk/collections';
 import {Observable, of} from 'rxjs';
 
@@ -13,6 +13,7 @@ import { LEAGUE_OPTIONS } from 'app/shared/utils';
     selector: 'app-estropadak-sailkapena',
     templateUrl: './estropadak-sailkapena.component.html',
     styleUrls: ['./estropadak-sailkapena.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EstropadakSailkapenaComponent implements OnChanges {

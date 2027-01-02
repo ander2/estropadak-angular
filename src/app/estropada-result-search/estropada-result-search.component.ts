@@ -1,5 +1,5 @@
 import { DataSource } from '@angular/cdk/table';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, FormGroup } from '@angular/forms';
 
 import { BehaviorSubject, forkJoin, Observable } from 'rxjs';
@@ -15,6 +15,7 @@ import { PageEvent } from '@angular/material/paginator';
     selector: 'app-estropada-result-search',
     templateUrl: './estropada-result-search.component.html',
     styleUrls: ['./estropada-result-search.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EstropadaResultSearchComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EstropadaService } from '../shared/estropada.service';
 import { EstropadakNavegationService } from '../shared/estropadak-navegation.service';
@@ -8,6 +8,7 @@ import { leagueDisplayName } from '../shared/utils';
     selector: 'app-estropadak-list',
     templateUrl: './estropadak-list.component.html',
     styleUrls: ['./estropadak-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EstropadakListComponent implements OnChanges {

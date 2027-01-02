@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { UrteakService, EstropadaService } from 'app/shared/estropada.service';
 import { TaldeakService } from 'app/shared/taldeak.service';
@@ -7,6 +7,7 @@ import { TaldeakService } from 'app/shared/taldeak.service';
     selector: 'app-estropadak-selection-form',
     templateUrl: './estropadak-selection-form.component.html',
     styleUrls: ['./estropadak-selection-form.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EstropadakSelectionFormComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatSidenav } from '@angular/material/sidenav';
 import { Router } from '@angular/router';
 
@@ -9,6 +9,7 @@ import { parseTwoDigitYear } from 'moment';
     selector: 'app-estropadak-portada',
     templateUrl: './estropadak-portada.component.html',
     styleUrls: ['./estropadak-portada.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EstropadakPortadaComponent implements OnInit {

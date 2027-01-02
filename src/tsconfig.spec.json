@@ -2,7 +2,11 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "outDir": "../out-tsc/spec",
-    "baseUrl": "",
+    "isolatedModules": true,
+    "paths": {
+      "app/*": ["./app/*"]
+    },
+    "strict": false,
     "types": [
       "jest",
       "node"
@@ -15,5 +19,14 @@
   "include": [
     "**/*.spec.ts",
     "**/*.d.ts"
-  ]
+  ],
+  "angularCompilerOptions": {
+    // "extendedDiagnostics": {
+    //   "checks": {
+    //     "nullishCoalescingNotNullable": "suppress",
+    //     "optionalChainNotNullable": "suppress"
+    //   }
+    // },
+    "strictTemplates": false
+  }
 }

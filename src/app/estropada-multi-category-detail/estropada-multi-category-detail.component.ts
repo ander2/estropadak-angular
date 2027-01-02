@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { EstropadaService } from '../shared/estropada.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 
@@ -8,6 +8,7 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
     selector: 'app-estropada-multi-category-detail',
     templateUrl: './estropada-multi-category-detail.component.html',
     styleUrls: ['./estropada-multi-category-detail.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

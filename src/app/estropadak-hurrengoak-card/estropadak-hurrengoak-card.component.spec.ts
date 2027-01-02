@@ -1,8 +1,10 @@
 import { RouterModule } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MatListModule } from '@angular/material/list';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatListModule } from '@angular/material/list';
+import { MatSelectModule } from '@angular/material/select';
 import { MatToolbarModule } from '@angular/material/toolbar';
 
 import { EstropadakHurrengoakCardComponent } from './estropadak-hurrengoak-card.component';
@@ -20,6 +22,8 @@ describe('EstropadakHurrengoakCardComponent', () => {
       imports: [
         MatListModule,
         MatButtonToggleModule,
+        MatFormFieldModule,
+        MatSelectModule,
         MatToolbarModule,
         RouterModule
       ],

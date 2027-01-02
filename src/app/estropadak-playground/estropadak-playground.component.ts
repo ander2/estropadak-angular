@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { DataSource } from '@angular/cdk/table';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { filter, mergeMap, tap } from 'rxjs/operators';
@@ -14,6 +14,7 @@ import { sanitizeLeague, sanitizeYear } from 'app/shared/utils';
     selector: 'app-estropadak-playground',
     templateUrl: './estropadak-playground.component.html',
     styleUrls: ['./estropadak-playground.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EstropadakPlaygroundComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import {DataSource} from '@angular/cdk/collections';
 import {Observable, of} from 'rxjs';
 import { EstropadaService } from 'app/shared/estropada.service';
@@ -8,6 +8,7 @@ import { EstropadaService } from 'app/shared/estropada.service';
     selector: 'app-estropada-tanda',
     templateUrl: './estropada-tanda.component.html',
     styleUrls: ['./estropada-tanda.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EstropadaTandaComponent implements OnInit {
